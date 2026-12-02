@@ -1,93 +1,87 @@
 ---
+import Arco from './deco/Arco.astro';
 ---
 
-<section id="el-centro" class="relative overflow-hidden bg-crema py-24 md:py-32">
-  <svg
-    viewBox="0 0 400 600"
-    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-salvia opacity-10"
-    style="width: 520px; height: auto;"
-    fill="none"
-    stroke="currentColor"
-    aria-hidden="true"
-  >
-    <defs>
-      <g id="centro-leaf-cluster" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0,0 C-2.6,-8 -2.6,-18 0,-27 C2.6,-18 2.6,-8 0,0 Z" />
-        <path d="M0,0 C-2.4,-7 -2.4,-16 0,-24 C2.4,-16 2.4,-7 0,0 Z" transform="rotate(24)" />
-        <path d="M0,0 C-2.4,-7 -2.4,-16 0,-24 C2.4,-16 2.4,-7 0,0 Z" transform="rotate(-24)" />
-        <path d="M0,0 C-2,-6 -2,-13 0,-19 C2,-13 2,-6 0,0 Z" transform="rotate(48)" />
-        <path d="M0,0 C-2,-6 -2,-13 0,-19 C2,-13 2,-6 0,0 Z" transform="rotate(-48)" />
-        <path d="M0,0 C-1.6,-5 -1.6,-10 0,-13 C1.6,-10 1.6,-5 0,0 Z" transform="rotate(68)" />
-        <path d="M0,0 C-1.6,-5 -1.6,-10 0,-13 C1.6,-10 1.6,-5 0,0 Z" transform="rotate(-68)" />
-      </g>
-    </defs>
+<section id="el-centro" class="seccion relative overflow-hidden bg-crema">
+  <div class="contenedor relative z-10">
+    <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
+      <!-- Columna de texto -->
+      <div class="reveal lg:col-span-7">
+        <p class="etiqueta">El Centro</p>
+        <h2 class="mt-4">Una nueva mirada sobre<br class="hidden sm:block" /> el cuidado de la salud</h2>
+        <span class="trazo mt-7"></span>
 
-    <path d="M40 560 C120 460 160 380 220 300 C280 220 320 160 380 60" stroke-width="1" />
-    <use href="#centro-leaf-cluster" transform="translate(100,480) scale(1.8) rotate(-20)" />
-    <use href="#centro-leaf-cluster" transform="translate(200,340) scale(1.4) rotate(10)" />
-    <use href="#centro-leaf-cluster" transform="translate(300,180) scale(1) rotate(-15)" />
-  </svg>
-
-  <div class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 md:grid-cols-2 md:gap-12 md:px-10">
-    <div class="reveal flex flex-col gap-6">
-      <p class="label-section">El Centro</p>
-      <h2 class="font-display text-4xl font-semibold leading-tight text-verde sm:text-5xl">
-        Una planta, un abordaje médico
-      </h2>
-
-      <div class="flex flex-col gap-5" style="max-width: 60ch;">
-        <p class="font-body text-tinta/90">
-          El centro es de Chubut y se dedica exclusivamente al cannabis medicinal. Trabaja con
-          historia clínica, indicación fundada y control de evolución, igual que cualquier otro
-          tratamiento.
-        </p>
-        <p class="font-body text-tinta/90">
-          Muchos pacientes llegan con dudas sobre la legalidad. La primera consulta sirve
-          justamente para eso: explicar el marco normativo, evaluar si el tratamiento corresponde
-          y, si corresponde, iniciar el registro.
-        </p>
-        <p class="font-body text-tinta/90">
-          No hay derivación obligatoria ni turnos automáticos: cada consulta se coordina por
-          WhatsApp, con una persona del otro lado.
-        </p>
-      </div>
-
-      <hr class="border-t border-salvia/25" />
-
-      <a href="#profesionales" class="group inline-flex items-center gap-2 font-body text-sm font-medium text-ocre">
-        Conocé al equipo
-        <svg
-          viewBox="0 0 24 24"
-          class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M4 12h15M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </div>
-
-    <div class="reveal relative mx-auto w-full max-w-md md:max-w-none">
-      <div
-        class="pointer-events-none absolute -left-5 top-16 h-36 w-36 bg-ocre/25"
-        style="border-radius: 58% 42% 48% 52% / 48% 52% 42% 58%;"
-        aria-hidden="true"
-      ></div>
-
-      <div class="relative pb-16 sm:pb-20">
-        <div class="relative z-10 w-[78%] max-w-sm">
-          <div class="img-placeholder aspect-[4/5] overflow-hidden rounded-[32px]">
-            <span>FOTO · CONSULTORIO</span>
-          </div>
+        <div class="mt-7 flex max-w-lectura flex-col gap-5 text-[1.02rem] text-tinta/85">
+          <p>
+            De la Planta propone una mirada profesional, humana y abierta al conocimiento. Trabajamos
+            el cannabis medicinal como lo que es: un tratamiento con evaluación clínica, indicación
+            fundada y control de evolución, sin recurrir a los códigos del consumo recreativo.
+          </p>
+          <p>
+            Muchos pacientes llegan con dudas sobre si lo que están buscando es legal. La primera
+            consulta sirve justamente para eso: explicar el marco normativo, evaluar si el tratamiento
+            corresponde y, si corresponde, iniciar el registro.
+          </p>
+          <p>
+            No hace falta derivación. Cada consulta se coordina por WhatsApp, con una persona del
+            otro lado.
+          </p>
         </div>
 
-        <div class="absolute bottom-4 right-0 z-20 w-[46%] max-w-[210px]">
-          <div class="img-placeholder aspect-[4/5] overflow-hidden rounded-[24px]">
-            <span>FOTO · EQUIPO MÉDICO</span>
+        <hr class="regla mt-9" />
+
+        <!-- El nombre -->
+        <div class="mt-9 grid grid-cols-1 gap-7 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-9">
+          <div>
+            <p class="etiqueta-acento">El nombre</p>
+            <p class="mt-3 font-display text-[2.4rem] font-semibold leading-none text-verde">
+              De la Planta
+            </p>
+          </div>
+          <p class="text-[0.95rem] leading-relaxed text-tinta/70">
+            Conecta con el origen vegetal de la especialización del centro. Es directo, memorable y
+            cercano. La denominación «Centro Médico» completa el sentido institucional y aclara el
+            ámbito de atención.
+          </p>
+        </div>
+
+        <a href="#profesionales" class="enlace-flecha mt-9">
+          Conocé al equipo
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Columna lateral: historia + fotos -->
+      <div class="reveal flex flex-col gap-7 lg:col-span-5">
+        <article class="tarjeta">
+          <p class="etiqueta-acento">Historia</p>
+          <p class="mt-4 text-[0.97rem] leading-relaxed text-tinta/80">
+            El proyecto, impulsado por <strong class="font-medium text-verde">Mailen y Seba</strong>,
+            comenzó con atención virtual y avanza hacia un espacio presencial en Trelew. Su origen
+            vincula el conocimiento médico con la especialización en cannabis medicinal y la
+            intención de ofrecer un lugar de atención cercano.
+          </p>
+          <div class="mt-6 flex items-start gap-3">
+            <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-terracota"></span>
+            <p class="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-oliva-texto">
+              Atención virtual · Presencial en camino
+            </p>
+          </div>
+        </article>
+
+        <div class="grid grid-cols-5 gap-4">
+          <div class="marco-foto col-span-3 aspect-[4/5]">
+            <span>Foto · Consultorio</span>
+          </div>
+          <div class="col-span-2 flex flex-col gap-4">
+            <div class="marco-foto aspect-square">
+              <span>Foto · Equipo</span>
+            </div>
+            <div class="flex flex-1 items-end justify-center pb-1">
+              <Arco class="w-24 opacity-70" />
+            </div>
           </div>
         </div>
       </div>

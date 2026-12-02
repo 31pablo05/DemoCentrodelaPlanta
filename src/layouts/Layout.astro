@@ -1,5 +1,28 @@
 ---
+/*
+ * Tipografías del manual, autohospedadas (sin pedidos a Google):
+ *   Cormorant Garamond → títulos
+ *   Lexend Deca        → subtítulos, textos y datos
+ *   Courier Prime      → detalles breves
+ *                        (sustituto web de Lumios Typewriter New, que es
+ *                         una fuente comercial. Para usar la original,
+ *                         self-hostearla y cambiar la familia `mono`
+ *                         en tailwind.config.mjs)
+ */
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-600-italic.css';
+import '@fontsource/lexend-deca/latin-300.css';
+import '@fontsource/lexend-deca/latin-400.css';
+import '@fontsource/lexend-deca/latin-500.css';
+import '@fontsource/lexend-deca/latin-600.css';
+import '@fontsource/courier-prime/latin-400.css';
+
 import '../styles/global.css';
+import { centro } from '../data/sitio.js';
 
 interface Props {
   title?: string;
@@ -7,9 +30,37 @@ interface Props {
 }
 
 const {
-  title = 'Centro Médico de la Planta | Cannabis Medicinal y REPROCANN en Chubut',
-  description = 'Acompañamiento médico especializado en cannabis medicinal y tramitación de REPROCANN para pacientes de Chubut y la Patagonia.'
+  title = `${centro.nombre} | Cannabis medicinal y REPROCANN en Trelew, Chubut`,
+  description =
+    'Centro médico especializado en cannabis medicinal en Trelew, Chubut. Evaluación clínica, indicación profesional y gestión completa del REPROCANN. Atención virtual y presencial.'
 } = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: centro.nombre,
+  description,
+  medicalSpecialty: 'Cannabis medicinal',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: centro.ciudad,
+    addressRegion: centro.provincia,
+    addressCountry: 'AR'
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Trelew' },
+    { '@type': 'AdministrativeArea', name: 'Chubut' },
+    { '@type': 'AdministrativeArea', name: 'Patagonia' }
+  ],
+  availableService: [
+    { '@type': 'MedicalProcedure', name: 'Consulta médica en cannabis medicinal' },
+    { '@type': 'MedicalProcedure', name: 'Gestión y renovación del REPROCANN' },
+    { '@type': 'MedicalProcedure', name: 'Seguimiento clínico del tratamiento' }
+  ],
+  slogan: centro.tagline
+};
 ---
 
 <!doctype html>
@@ -17,45 +68,51 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#173C31" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/imagenes/marca/isotipo-512.png" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={centro.nombre} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:image" content="/imagenes/marca/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600&display=swap"
-    />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <slot />
 
     <script>
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.15 }
-      );
+      const animables = document.querySelectorAll('.reveal');
+      const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      if (sinMovimiento) {
+        animables.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        );
+        animables.forEach((el) => observer.observe(el));
+      }
     </script>
   </body>
 </html>

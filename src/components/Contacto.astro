@@ -1,106 +1,140 @@
 ---
-// placeholder: reemplazar por el número real de WhatsApp del centro
-const whatsappNumber = '5490000000000';
-const whatsappMessage = encodeURIComponent(
-  'Hola, quiero coordinar una consulta en Centro Médico de la Planta.'
-);
-const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+import Arco from './deco/Arco.astro';
+import { centro, wa } from '../data/sitio.js';
+
+const hrefConsulta = wa('consulta');
+const hrefVirtual = wa('virtual');
+const hayDireccion = Boolean(centro.direccion);
+const hayMapa = Boolean(centro.mapaEmbed);
 ---
 
-<section id="contacto" class="border-t border-salvia/25 bg-crema py-24 md:py-32">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-6 md:grid-cols-2 md:gap-16 md:px-10">
-    <div class="reveal w-full">
-      <div class="img-placeholder aspect-square overflow-hidden rounded-[32px]">
-        <span>MAPA · UBICACIÓN DEL CENTRO</span>
-      </div>
+<section id="contacto" class="seccion border-t border-oliva/20 bg-crema">
+  <div class="contenedor">
+    <div class="reveal max-w-2xl">
+      <p class="etiqueta">Contacto</p>
+      <h2 class="mt-4">Coordinamos tu consulta</h2>
+      <span class="trazo mt-7"></span>
+      <p class="mt-6 text-[0.97rem] leading-relaxed text-tinta/70">
+        La primera consulta se coordina por WhatsApp. Respondemos dentro del horario de atención,
+        con una persona del equipo del otro lado.
+      </p>
     </div>
 
-    <div class="reveal flex flex-col">
-      <p class="label-section">Contacto</p>
-      <h2 class="mt-4 font-display text-4xl font-semibold leading-tight text-verde sm:text-5xl">
-        Coordinamos tu consulta
-      </h2>
+    <div class="reveal mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Modalidad de atención -->
+      <div class="relative flex flex-col overflow-hidden rounded-marca-lg bg-verde p-8 text-crema md:p-10 lg:col-span-7">
+        <Arco class="pointer-events-none absolute right-7 top-8 w-28 opacity-40" claro />
 
-      <div class="mt-10">
-        <p class="label-section">Dirección</p>
-        <p class="mt-2 font-body text-tinta/90">[Calle y número — placeholder]</p>
-        <p class="font-body text-tinta/90">[Localidad y provincia — placeholder]</p>
+        <p class="etiqueta-clara relative">Modalidad de atención</p>
+
+        <div class="relative mt-8 mb-9 flex flex-col gap-7">
+          <div class="flex gap-5">
+            <span class="mt-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-crema/30">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 text-terracota-claro" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5" width="13" height="14" rx="2.5" /><path d="M15.5 10.5 21.5 7v10l-6-3.5z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="!text-crema !text-[1.15rem]">Consulta virtual</h3>
+              <p class="mt-2 text-[0.93rem] leading-relaxed text-crema/72">
+                Disponible para pacientes de Trelew, la provincia y el resto del país. Se coordina
+                día y horario por WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <hr class="regla-clara" />
+
+          <div class="flex gap-5">
+            <span class="mt-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-crema/30">
+              <svg viewBox="0 0 24 24" class="h-4 w-4 text-terracota-claro" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="!text-crema !text-[1.15rem]">Espacio presencial en Trelew</h3>
+              {
+                hayDireccion ? (
+                  <p class="mt-2 text-[0.93rem] leading-relaxed text-crema/72">{centro.direccion}</p>
+                ) : (
+                  <p class="mt-2 text-[0.93rem] leading-relaxed text-crema/72">
+                    El consultorio está en preparación. Cuando abra, la dirección y los horarios se
+                    publican acá.
+                    <span class="pendiente-claro ml-1.5">Dirección a confirmar</span>
+                  </p>
+                )
+              }
+            </div>
+          </div>
+        </div>
+
+        {
+          hayMapa && (
+            <div class="relative mt-9 overflow-hidden rounded-marca border border-crema/20">
+              <iframe
+                src={centro.mapaEmbed}
+                title="Ubicación del Centro Médico De La Planta"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="aspect-[16/9] w-full"
+              />
+            </div>
+          )
+        }
+
+        <a href={hrefVirtual} target="_blank" rel="noopener noreferrer" class="btn-contorno-claro relative mt-auto w-full pt-3.5 sm:w-fit">
+          Consultar por la atención virtual
+        </a>
       </div>
 
-      <div class="mt-6">
-        <p class="label-section">Horarios de atención</p>
-        <p class="mt-2 font-body text-tinta/90">[Días de atención — placeholder]</p>
-        <p class="font-body text-tinta/90">[Horario — placeholder]</p>
-      </div>
+      <!-- Datos -->
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <div class="tarjeta">
+          <p class="etiqueta">Horarios de atención</p>
+          <div class="mt-3 flex flex-col gap-1 text-[0.97rem] text-tinta/85">
+            {centro.horarios.map((h) => <p class="pendiente inline-block w-fit">{h}</p>)}
+          </div>
 
-      <hr class="my-8 border-t border-salvia/25" />
+          <hr class="regla my-6" />
 
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-solido flex w-full flex-col items-center justify-center py-5 text-center"
-      >
-        <span class="font-semibold">Escribinos por WhatsApp</span>
-        <span class="mt-1 text-xs font-normal">[Número placeholder — +54 9 XXX XXX-XXXX]</span>
-      </a>
+          <p class="etiqueta">Dónde atendemos</p>
+          <p class="mt-3 text-[0.97rem] text-tinta/85">{centro.ciudad}, {centro.provincia} — y de forma virtual en todo el país.</p>
+        </div>
 
-      <div class="mt-5 flex gap-3">
-        <a
-          href="#"
-          aria-label="Instagram (placeholder)"
-          class="group flex h-[52px] w-[52px] items-center justify-center rounded-full border border-salvia/40 text-verde transition-colors duration-300 hover:border-verde hover:text-ocre"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-            aria-hidden="true"
-          >
-            <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="16.5" cy="7.5" r="0.6" fill="currentColor" stroke="none" />
-          </svg>
+        <a href={hrefConsulta} target="_blank" rel="noopener noreferrer" class="btn-solido w-full !flex-col !gap-1 !py-5">
+          <span class="flex items-center gap-2.5 font-semibold">
+            <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19.5 6 16a7.5 7.5 0 1 1 3 2.7L5 19.5Z" />
+              <path d="M9.5 10.2c0 2.4 2 4.4 4.4 4.4" />
+            </svg>
+            Escribinos por WhatsApp
+          </span>
+          <span class="font-mono text-[11px] font-normal opacity-90">{centro.whatsappVisible}</span>
         </a>
-        <a
-          href="#"
-          aria-label="Facebook (placeholder)"
-          class="group flex h-[52px] w-[52px] items-center justify-center rounded-full border border-salvia/40 text-verde transition-colors duration-300 hover:border-verde hover:text-ocre"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-            aria-hidden="true"
-          >
-            <path d="M14.5 8.5h-2a1.5 1.5 0 0 0-1.5 1.5v2H9v2.5h2V20h2.5v-5.5H15l.5-2.5h-2V10c0-.28.22-.5.5-.5h1.5V8.5Z" />
-          </svg>
-        </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp (placeholder)"
-          class="group flex h-[52px] w-[52px] items-center justify-center rounded-full border border-salvia/40 text-verde transition-colors duration-300 hover:border-verde hover:text-ocre"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 19.5 6 16a7.5 7.5 0 1 1 3 2.7L5 19.5Z" />
-            <path d="M9.5 10.2c0 2.4 2 4.4 4.4 4.4" />
-          </svg>
-        </a>
+
+        <div class="flex gap-3">
+          {
+            [
+              { red: 'Instagram', href: centro.redes.instagram, icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r="0.9" fill="currentColor" stroke="none"/>' },
+              { red: 'Facebook', href: centro.redes.facebook, icon: '<path d="M14.5 8.5h-2a1.5 1.5 0 0 0-1.5 1.5v2H9v2.5h2V20h2.5v-5.5H15l.5-2.5h-2V10c0-.28.22-.5.5-.5h1.5V8.5Z"/>' },
+              { red: 'WhatsApp', href: hrefConsulta, icon: '<path d="M5 19.5 6 16a7.5 7.5 0 1 1 3 2.7L5 19.5Z"/><path d="M9.5 10.2c0 2.4 2 4.4 4.4 4.4"/>' }
+            ].map((r) => (
+              <a
+                href={r.href ?? '#contacto'}
+                target={r.href ? '_blank' : undefined}
+                rel={r.href ? 'noopener noreferrer' : undefined}
+                aria-label={r.href ? r.red : `${r.red} — perfil a confirmar`}
+                aria-disabled={r.href ? undefined : 'true'}
+                class:list={[
+                  'flex h-12 w-12 items-center justify-center rounded-marca border border-oliva/35 text-verde transition-colors duration-300',
+                  r.href ? 'hover:border-verde hover:text-terracota-texto' : 'opacity-45'
+                ]}
+              >
+                <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.icon} />
+              </a>
+            ))
+          }
+        </div>
       </div>
     </div>
   </div>

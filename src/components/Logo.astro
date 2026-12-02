@@ -1,0 +1,105 @@
+---
+/*
+ * LOGOTIPO · Centro Médico De La Planta
+ *
+ * Los archivos de /public/imagenes/marca/ son la variante A del manual.
+ * Cuando Media Design entregue los SVG originales, se reemplazan esos
+ * archivos y no hace falta tocar este componente.
+ *
+ * El cogollo NUNCA se redibuja: siempre viene del archivo original.
+ *
+ * variante: 'oscuro'  → para fondos crema
+ *           'claro'   → para fondos verdes
+ *           'auto'    → cambia según el estado de la barra (nav)
+ */
+interface Props {
+  variante?: 'oscuro' | 'claro' | 'auto';
+  formato?: 'horizontal' | 'completo';
+  class?: string;
+}
+const { variante = 'oscuro', formato = 'horizontal', class: clase = '' } = Astro.props;
+---
+
+{
+  formato === 'completo' ? (
+    <img
+      src={variante === 'claro' ? '/imagenes/marca/logo-claro.png' : '/imagenes/marca/logo-principal.png'}
+      alt="Centro Médico De La Planta"
+      width="634"
+      height="548"
+      class={`h-auto w-auto ${clase}`}
+    />
+  ) : (
+    <span class={`logo-lockup flex items-center gap-3 ${clase}`} data-variante={variante}>
+      <img
+        src="/imagenes/marca/isotipo.png"
+        alt=""
+        width="375"
+        height="352"
+        aria-hidden="true"
+        class="logo-iso logo-iso--oscuro h-11 w-auto shrink-0"
+      />
+      <img
+        src="/imagenes/marca/isotipo-claro.png"
+        alt=""
+        width="375"
+        height="352"
+        aria-hidden="true"
+        class="logo-iso logo-iso--claro h-11 w-auto shrink-0"
+      />
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[1.35rem] font-semibold leading-none tracking-[-0.01em]">
+          Centro Médico
+        </span>
+        <span class="logo-bajada mt-1 font-body text-[0.58rem] font-medium uppercase leading-none tracking-[0.3em]">
+          De la Planta
+        </span>
+      </span>
+      <span class="sr-only">Centro Médico De La Planta</span>
+    </span>
+  )
+}
+
+<style>
+  .logo-iso {
+    display: none;
+  }
+  .logo-lockup[data-variante='oscuro'] .logo-iso--oscuro,
+  .logo-lockup[data-variante='claro'] .logo-iso--claro {
+    display: block;
+  }
+
+  /* En modo auto el padre decide con la clase .sobre-oscuro */
+  .logo-lockup[data-variante='auto'] .logo-iso--oscuro {
+    display: block;
+  }
+  .logo-lockup[data-variante='auto'] .logo-iso--claro {
+    display: none;
+  }
+  :global(.sobre-oscuro) .logo-lockup[data-variante='auto'] .logo-iso--oscuro {
+    display: none;
+  }
+  :global(.sobre-oscuro) .logo-lockup[data-variante='auto'] .logo-iso--claro {
+    display: block;
+  }
+
+  .logo-bajada {
+    color: #a84c01;
+  }
+  .logo-lockup[data-variante='claro'] .logo-bajada,
+  :global(.sobre-oscuro) .logo-lockup[data-variante='auto'] .logo-bajada {
+    color: #e4b19a;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

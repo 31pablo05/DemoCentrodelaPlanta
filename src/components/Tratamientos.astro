@@ -1,99 +1,76 @@
 ---
-const treatments = [
+const tratamientos = [
   {
-    title: 'Dolor crónico',
-    description:
-      'Dolor persistente de origen musculoesquelético, neuropático u oncológico que no cede con el esquema habitual.',
-    icon: `
-      <circle cx="18" cy="8" r="4" />
-      <path d="M18 12v10M12 18l6-2 6 2M14 30l4-8 4 8" />
-      <circle cx="27" cy="17" r="1.3" fill="currentColor" stroke="none" />
-      <path d="M30 14l3-2M31 17h4M30 20l3 2" stroke-linecap="round" />
-    `
+    titulo: 'Dolor crónico',
+    texto: 'Dolor persistente de origen musculoesquelético, neuropático u oncológico que no cede con el esquema habitual.',
+    icono: `<circle cx="9.5" cy="4.6" r="2.1"/><path d="M9.5 6.7v6.1M6 10.2l3.5-1.6 3.5 1.6M6.6 20.5l2.9-7.7M12.4 20.5 9.5 12.8"/><path d="M16.8 5.4 19 4M18.2 8.4h2.6M17.2 11.3l2.2 1.4"/>`
   },
   {
-    title: 'Trastornos del sueño',
-    description:
-      'Insomnio de conciliación o mantenimiento, sueño fragmentado y cuadros asociados al dolor nocturno.',
-    icon: `
-      <path d="M25 8a12 12 0 1 0 7 21 9 9 0 0 1-7-21Z" />
-      <path d="M8 30h10M8 34h6" stroke-linecap="round" />
-    `
+    titulo: 'Trastornos del sueño',
+    texto: 'Insomnio de conciliación o mantenimiento, sueño fragmentado y cuadros asociados al dolor nocturno.',
+    icono: `<path d="M20.6 14.7A8.6 8.6 0 0 1 9.3 3.4 8.6 8.6 0 1 0 20.6 14.7Z"/><path d="M13.6 3.3h3.9l-3.9 4h3.9"/>`
   },
   {
-    title: 'Ansiedad',
-    description:
-      'Cuadros de ansiedad generalizada, con abordaje conjunto y derivación a salud mental cuando hace falta.',
-    icon: `
-      <path d="M4 16c2-7 6-7 8 0s6 7 8 0 6-7 8 0 6 7 8 0" />
-      <path d="M4 25c2-3 6-3 8 0s6 3 8 0 6-3 8 0 6 3 8 0" />
-    `
+    titulo: 'Ansiedad',
+    texto: 'Cuadros de ansiedad generalizada, con abordaje conjunto y derivación a salud mental cuando hace falta.',
+    icono: `<path d="M4.6 11.6a7.4 7.4 0 1 1 10.1 6.9v3H9.2v-2.8a7.4 7.4 0 0 1-4.6-7.1Z"/><path d="M7.8 11.7c.95-1.5 1.9-1.5 2.85 0s1.9 1.5 2.85 0 1.9-1.5 2.85 0"/>`
   },
   {
-    title: 'Epilepsia refractaria',
-    description:
-      'Epilepsias que no responden a los antiepilépticos convencionales, en pacientes adultos y pediátricos.',
-    icon: `
-      <path d="M4 20h4l3-11 4 20 3-16 3 12 3-7 3 5h9" stroke-linecap="round" stroke-linejoin="round" />
-    `
+    titulo: 'Epilepsia refractaria',
+    texto: 'Epilepsias que no responden a los antiepilépticos convencionales, en pacientes adultos y pediátricos.',
+    icono: `<path d="M2.2 12.4h3.3l2-6.6 3 13.4 2.4-9.4 1.7 4.5 1.3-1.9h5.9"/>`
   },
   {
-    title: 'Cuidados paliativos',
-    description:
-      'Control de síntomas y mejora del descanso en etapas avanzadas de enfermedad, junto al equipo tratante.',
-    icon: `
-      <path d="M6 21c0 6 5 10 14 10s14-4 14-10" />
-      <path d="M6 21c2-4 6-6 8-4M34 21c-2-4-6-6-8-4" />
-      <circle cx="20" cy="17" r="2.5" />
-    `
+    titulo: 'Cuidados paliativos',
+    texto: 'Control de síntomas y mejora del descanso en etapas avanzadas de enfermedad, junto al equipo tratante.',
+    icono: `<path d="M12 20.6s-5.9-3.3-5.9-7.7a3.2 3.2 0 0 1 5.9-1.6 3.2 3.2 0 0 1 5.9 1.6c0 4.4-5.9 7.7-5.9 7.7Z"/><path d="M3.3 11.8c0-2.2 1-3.9 2.7-4.6M20.7 11.8c0-2.2-1-3.9-2.7-4.6"/>`
   },
   {
-    title: 'Acompañamiento oncológico',
-    description:
-      'Manejo de náuseas, falta de apetito y dolor durante y después del tratamiento oncológico.',
-    icon: `
-      <path d="M13 29c-4-8-2-17 5-21 2 9-1 17-5 21Z" />
-      <path d="M28 9v14M21 16h14" stroke-linecap="round" />
-    `
+    titulo: 'Acompañamiento oncológico',
+    texto: 'Manejo de náuseas, falta de apetito y dolor durante y después del tratamiento oncológico.',
+    icono: `<path d="M12 3.1C9.7 4.8 8.5 6.9 8.5 8.8c0 2.1 1.5 3.8 3.5 5.1 2-1.3 3.5-3 3.5-5.1 0-1.9-1.2-4-3.5-5.7Z"/><path d="m10.2 13.9-3.1 7.2L12 18l4.9 3.1-3.1-7.2"/>`
   }
 ];
 ---
 
-<section id="tratamientos" class="bg-crema py-24 md:py-32">
-  <div class="mx-auto max-w-6xl px-6 md:px-10">
-    <div class="reveal grid grid-cols-1 gap-8 md:grid-cols-2 md:items-end">
-      <div class="flex flex-col gap-4">
-        <p class="label-section">Tratamientos y abordajes</p>
-        <h2 class="font-display text-4xl font-semibold leading-tight text-verde sm:text-5xl">
-          En qué casos indicamos cannabis
-        </h2>
+<section id="tratamientos" class="seccion bg-crema">
+  <div class="contenedor">
+    <div class="reveal grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
+      <div class="md:col-span-7">
+        <p class="etiqueta">Tratamientos y abordajes</p>
+        <h2 class="mt-4">En qué casos indicamos cannabis</h2>
+        <span class="trazo mt-7"></span>
       </div>
-      <p class="font-body text-tinta/80" style="max-width: 46ch;">
-        Cada indicación se evalúa en consulta. Estos son los cuadros que se atienden con mayor
-        frecuencia.
+      <p class="max-w-lectura text-[0.97rem] leading-relaxed text-tinta/70 md:col-span-5">
+        Cada indicación se evalúa en consulta, caso por caso. Estos son los cuadros que se atienden
+        con mayor frecuencia; el centro también trabaja otros abordajes cuando corresponde.
       </p>
     </div>
 
-    <div class="reveal mt-16 grid grid-cols-1 gap-5 md:grid-cols-3">
+    <div class="reveal mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        treatments.map((treatment) => (
-          <article class="rounded-[24px] border border-salvia/20 bg-blanco p-8 shadow-[0_8px_20px_rgba(30,58,43,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(30,58,43,0.07)]">
+        tratamientos.map((t) => (
+          <article class="tarjeta tarjeta-hover flex flex-col">
             <svg
-              viewBox="0 0 40 40"
-              class="h-10 w-10 text-verde"
+              viewBox="0 0 24 24"
+              class="h-10 w-10 text-oliva"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.3"
+              stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
-              set:html={treatment.icon}
+              set:html={t.icono}
             />
-            <h3 class="mt-5 font-display text-xl text-verde">{treatment.title}</h3>
-            <p class="mt-2 text-sm text-tinta/70">{treatment.description}</p>
+            <h3 class="mt-5">{t.titulo}</h3>
+            <p class="mt-2.5 text-[0.92rem] leading-relaxed text-tinta/65">{t.texto}</p>
           </article>
         ))
       }
     </div>
+
+    <p class="reveal mt-9 font-mono text-[10px] uppercase tracking-[0.18em] text-oliva-texto">
+      La indicación siempre la define un profesional matriculado tras la evaluación clínica.
+    </p>
   </div>
 </section>

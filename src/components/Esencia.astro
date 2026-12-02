@@ -1,0 +1,63 @@
+---
+import Molecula from './deco/Molecula.astro';
+import { mision, vision, valores, centro } from '../data/sitio.js';
+---
+
+<section id="esencia" class="seccion relative overflow-hidden" style="background-color:#E9E9E2;">
+  <!-- Recurso gráfico: estructura molecular como marca de agua -->
+  <Molecula
+    class="pointer-events-none absolute -right-16 top-10 w-[34rem] max-w-[60vw]"
+    color="#68773E"
+    opacity={0.09}
+  />
+
+  <div class="contenedor relative z-10">
+    <div class="reveal max-w-3xl">
+      <p class="etiqueta">Propósito · Misión · Visión</p>
+      <h2 class="mt-4">Lo que guía al centro</h2>
+      <span class="trazo mt-7"></span>
+    </div>
+
+    <!-- Misión y visión -->
+    <div class="reveal mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <article class="tarjeta tarjeta-hover">
+        <span class="trazo !w-9"></span>
+        <p class="etiqueta mt-5">Misión</p>
+        <p class="mt-3 text-[1.02rem] leading-relaxed text-tinta/85">{mision}</p>
+      </article>
+
+      <article class="tarjeta tarjeta-hover">
+        <span class="trazo !w-9"></span>
+        <p class="etiqueta mt-5">Visión</p>
+        <p class="mt-3 text-[1.02rem] leading-relaxed text-tinta/85">{vision}</p>
+      </article>
+    </div>
+
+    <!-- Valores -->
+    <div class="reveal mt-14">
+      <p class="etiqueta">Valores de marca</p>
+
+      <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          valores.map((v) => (
+            <article class="tarjeta tarjeta-hover !p-6">
+              <p class="numeral text-[2.5rem] text-terracota">{v.n}</p>
+              <h3 class="mt-4 !text-[1.08rem]">{v.titulo}</h3>
+              <p class="mt-2.5 text-[0.9rem] leading-relaxed text-tinta/65">{v.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Cierre: tono de marca -->
+    <div class="reveal mt-12 flex flex-col gap-5 border-t border-oliva/25 pt-8 md:flex-row md:items-center md:justify-between">
+      <p class="font-display text-[1.45rem] italic leading-snug text-verde md:text-[1.7rem]">
+        «{centro.tagline}»
+      </p>
+      <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-oliva-texto">
+        Tono: Profesional · Claro · Cercano · Responsable
+      </p>
+    </div>
+  </div>
+</section>

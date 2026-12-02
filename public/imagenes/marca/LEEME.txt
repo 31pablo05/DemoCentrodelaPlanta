@@ -1,0 +1,41 @@
+ARCHIVOS DE MARCA · Centro Médico De La Planta
+==============================================
+
+Estos archivos se extrajeron del Manual de Marca (Media Design · Octubre 2026)
+para que la demo pueda mostrarse con el logotipo real. Son PNG a partir del PDF:
+sirven para la demo, pero NO para producción.
+
+QUÉ REEMPLAZAR ANTES DE PUBLICAR
+--------------------------------
+Pedirle a Media Design los originales vectoriales y reemplazar, con el mismo
+nombre de archivo, manteniendo las proporciones:
+
+  logo-principal.png   Variante A completa, para fondos claros (crema).
+  logo-claro.png       Variante A en crema + terracota claro, para fondos verdes.
+                       ⚠ Esta versión de color la produjo el desarrollo para
+                         garantizar legibilidad sobre verde. El manual pide
+                         que las versiones monocromáticas se produzcan desde
+                         el original y se aprueben antes de aplicarlas.
+  isotipo.png          Solo el sello (anillo + cogollo), fondos claros.
+  isotipo-claro.png    Solo el sello, fondos verdes.
+  isotipo-512.png      Ícono cuadrado 512×512 (apple-touch-icon).
+  og-image.jpg         1200×630, imagen de previsualización al compartir el link.
+
+Lo ideal es que logo-principal e isotipo pasen a ser .svg. Si cambia la
+extensión, actualizar las rutas en src/components/Logo.astro.
+
+REGLAS DEL MANUAL QUE EL SITIO RESPETA
+--------------------------------------
+  · El cogollo no se redibuja: viene siempre del archivo original.
+  · Los recursos decorativos del sitio son los permitidos por el manual:
+    arcos y puntos, líneas finas y estructura molecular
+    (src/components/deco/Arco.astro y Molecula.astro).
+  · Se respetan proporción y colores; se deja espacio libre alrededor.
+  · No se usa el logo sobre fondos poco legibles.
+
+NOTA SOBRE EL LOCKUP HORIZONTAL DEL HEADER
+------------------------------------------
+En la barra de navegación el logotipo completo (vertical) quedaría ilegible a
+esa altura, así que se arma un lockup horizontal: isotipo + "Centro Médico /
+De la Planta" compuesto con las tipografías de marca. Conviene que Media Design
+produzca y apruebe esa versión horizontal desde los archivos originales.

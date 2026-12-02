@@ -2,107 +2,300 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  SISTEMA VISUAL · Centro Médico De La Planta
+ *  Basado en el Manual de Marca (Media Design · Octubre 2026)
+ *
+ *  Color:      60% crema · 25% verde · 10% oliva · 5% terracota
+ *  Tipografía: Cormorant Garamond (títulos)
+ *              Lexend Deca (subtítulos, textos y datos)
+ *              Courier Prime (detalles breves — sustituto web de
+ *                             Lumios Typewriter New)
+ *  Recursos:   arcos y puntos · líneas finas · estructura molecular
+ *              El cogollo NO se redibuja: va solo en el logo oficial.
+ * ─────────────────────────────────────────────────────────────
+ */
+
 @layer base {
+  :root {
+    --nav-h: 76px;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-crema font-body text-tinta;
-    /* textura de papel: rayado diagonal casi imperceptible */
+    @apply bg-crema font-body text-tinta antialiased;
+    font-size: 1rem;
+    line-height: 1.7;
+    /* Textura de papel: rayado diagonal casi imperceptible */
     background-image: repeating-linear-gradient(
       45deg,
-      rgba(26, 26, 23, 0.015),
-      rgba(26, 26, 23, 0.015) 1px,
+      rgba(23, 60, 49, 0.014),
+      rgba(23, 60, 49, 0.014) 1px,
       transparent 1px,
-      transparent 6px
+      transparent 7px
     );
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-display leading-tight;
+  h4 {
+    @apply font-display text-verde;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
   }
 
-  h1,
+  /* Cormorant Garamond tiene altura de x chica: compensamos tamaño */
+  h1 {
+    font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+  }
+
   h2 {
-    letter-spacing: -0.02em;
+    font-size: clamp(2.1rem, 1.4rem + 2.7vw, 3.5rem);
+  }
+
+  h3 {
+    font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+
+  ::selection {
+    @apply bg-terracota text-crema;
+  }
+
+  :focus-visible {
+    outline: 2px solid #bb5401;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 }
 
 @layer components {
-  .label-section {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-salvia;
+  /* ── Detalles breves: etiquetas de sección ──────────────── */
+  .etiqueta {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-oliva-texto;
+  }
+
+  .etiqueta-clara {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-oliva-claro;
+  }
+
+  .etiqueta-acento {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-terracota-texto;
+  }
+
+  /* ── Numeración ──────────────────────────────────────────
+   * El manual usa Lexend Deca para los números grandes
+   * (01, 02, 03…): Cormorant tiene cifras de estilo antiguo
+   * y el "01" se confunde con "OI".
+   */
+  .numeral {
+    @apply font-body font-light leading-[0.85];
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── Líneas finas: ordenan títulos y separadores ────────── */
+  .regla {
+    @apply border-0 border-t border-oliva/25;
+  }
+
+  .regla-clara {
+    @apply border-0 border-t border-crema/20;
+  }
+
+  /* Trazo corto terracota bajo los títulos */
+  .trazo {
+    @apply block h-[2px] w-14 bg-terracota;
+  }
+
+  /* ── Botones ────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-marca px-7 py-3.5 font-body text-[15px] font-medium;
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease,
+      color 250ms ease,
+      transform 250ms ease;
   }
 
   .btn-solido {
-    @apply inline-block rounded-full bg-ocre px-8 py-3.5 font-body text-sm font-medium text-blanco;
-    box-shadow: 0 1px 2px rgba(30, 58, 43, 0.05);
-    transition:
-      background-color 280ms ease,
-      transform 280ms ease,
-      box-shadow 280ms ease;
+    @apply btn bg-terracota text-blanco;
   }
 
   .btn-solido:hover {
-    @apply bg-verde;
+    @apply bg-verde text-crema;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(30, 58, 43, 0.14);
-  }
-
-  .btn-solido:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(30, 58, 43, 0.08);
   }
 
   .btn-contorno {
-    @apply inline-block rounded-full border border-verde/30 bg-blanco px-8 py-3.5 font-body text-sm font-medium text-verde;
-    transition:
-      background-color 280ms ease,
-      color 280ms ease,
-      transform 280ms ease,
-      box-shadow 280ms ease,
-      border-color 280ms ease;
+    @apply btn border border-verde/35 bg-transparent text-verde;
   }
 
   .btn-contorno:hover {
-    @apply border-verde bg-verde text-blanco;
+    @apply border-verde bg-verde text-crema;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(30, 58, 43, 0.1);
   }
 
-  .btn-contorno:active {
+  /* Variantes sobre fondo verde */
+  .btn-claro {
+    @apply btn bg-crema text-verde;
+  }
+
+  .btn-claro:hover {
+    @apply bg-terracota-claro text-verde;
+    transform: translateY(-2px);
+  }
+
+  .btn-contorno-claro {
+    @apply btn border border-crema/35 bg-transparent text-crema;
+  }
+
+  .btn-contorno-claro:hover {
+    @apply border-crema bg-crema text-verde;
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
     transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(30, 58, 43, 0.06);
   }
 
-  .img-placeholder {
-    @apply relative flex items-center justify-center overflow-hidden text-center;
-    border: 1px solid rgba(126, 156, 134, 0.18);
-    border-radius: 32px;
-    box-shadow: 0 10px 28px rgba(30, 58, 43, 0.06);
-    background-color: #efe9dc;
-    background-image: linear-gradient(165deg, #f3eee4 0%, #ebe6d8 55%, #e4dccb 100%);
+  /* ── Tarjetas: fondo blanco, borde fino, sin sombras ────── */
+  .tarjeta {
+    @apply rounded-marca-lg border border-oliva/20 bg-blanco p-7;
+    transition:
+      border-color 250ms ease,
+      transform 250ms ease,
+      box-shadow 250ms ease;
   }
 
-  .img-placeholder span {
-    @apply relative z-10 px-4 font-mono text-xs uppercase tracking-[0.15em] text-salvia;
+  .tarjeta-hover:hover {
+    @apply border-verde/45;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(23, 60, 49, 0.07);
+  }
+
+  .tarjeta-clara {
+    @apply rounded-marca-lg border border-crema/20 p-7;
+    background-color: rgba(244, 242, 239, 0.05);
+  }
+
+  /* ── Marco de foto / placeholder ────────────────────────── */
+  .marco-foto {
+    @apply relative flex items-center justify-center overflow-hidden rounded-marca-lg text-center;
+    border: 1px solid rgba(104, 119, 62, 0.22);
+    background-color: #ebe9e3;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(104, 119, 62, 0.07),
+        rgba(104, 119, 62, 0.07) 1px,
+        transparent 1px,
+        transparent 9px
+      );
+  }
+
+  .marco-foto > span {
+    @apply relative z-10 px-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-oliva-texto;
+  }
+
+  /* ── Marca de pendiente para datos sin confirmar ────────── */
+  .pendiente {
+    @apply rounded border border-dashed border-terracota/45 px-1.5 py-0.5 font-mono text-[0.88em] text-terracota-texto;
+  }
+
+  .pendiente-claro {
+    @apply rounded border border-dashed border-terracota-claro/40 px-1.5 py-0.5 font-mono text-[0.88em] text-terracota-claro/90;
+  }
+
+  /* Para nombres y títulos: conserva la tipografía, marca el dato sin gritar */
+  .pendiente-titulo {
+    @apply text-verde/45;
+    border-bottom: 1px dashed rgba(187, 84, 1, 0.4);
+    padding-bottom: 2px;
+  }
+
+  .chip-pendiente {
+    @apply inline-flex items-center gap-1.5 rounded border border-dashed border-terracota/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-terracota-texto;
+  }
+
+  /* ── Enlace de texto con flecha ─────────────────────────── */
+  .enlace-flecha {
+    @apply inline-flex items-center gap-2 font-body text-sm font-medium text-terracota-texto;
+  }
+
+  .enlace-flecha svg {
+    transition: transform 250ms ease;
+  }
+
+  .enlace-flecha:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* ── Ritmo vertical unificado ───────────────────────────── */
+  .seccion {
+    @apply py-20 md:py-28 lg:py-32;
   }
 }
 
 @layer utilities {
   .reveal {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .reveal.is-visible {
     opacity: 1;
+    transform: none;
+  }
+
+  .contenedor {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
+  }
+
+  /* Salto al contenido, para teclado y lectores de pantalla */
+  .skip-link {
+    @apply absolute left-4 z-[100] -translate-y-24 rounded-marca bg-verde px-5 py-3 font-body text-sm text-crema;
+    top: 1rem;
+    transition: transform 200ms ease;
+  }
+
+  .skip-link:focus {
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

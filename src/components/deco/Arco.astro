@@ -1,0 +1,32 @@
+---
+/*
+ * Recurso gráfico del manual: ARCO Y PUNTOS.
+ * Derivado de la variante A del logotipo. Se usa como separador
+ * y remate de títulos. No reemplaza al logo.
+ */
+interface Props {
+  class?: string;
+  claro?: boolean;
+}
+const { class: clase = '', claro = false } = Astro.props;
+const trazo = claro ? '#F4F2EF' : '#173C31';
+const punto = claro ? '#E4B19A' : '#BB5401';
+---
+
+<svg
+  viewBox="0 0 200 62"
+  class={`h-auto w-32 ${clase}`}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M12 54 A 118 118 0 0 1 188 54"
+    stroke={trazo}
+    stroke-width="2.2"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+  <circle cx="12" cy="54" r="5" fill={punto} />
+  <circle cx="188" cy="54" r="5" fill={punto} />
+</svg>

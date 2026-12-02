@@ -1,0 +1,43 @@
+---
+/*
+ * Recurso gráfico del manual: ESTRUCTURA MOLECULAR.
+ * Línea fina, vértices marcados, enlaces punteados.
+ * Se usa como marca de agua: nunca compite con el texto.
+ */
+interface Props {
+  class?: string;
+  color?: string;
+  opacity?: number;
+}
+const { class: clase = '', color = '#BB5401', opacity = 1 } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 220 200"
+  class={`h-auto w-64 ${clase}`}
+  fill="none"
+  stroke={color}
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  opacity={opacity}
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- anillo hexagonal -->
+  <path d="M70 60 L110 38 L150 60 L150 104 L110 126 L70 104 Z" />
+  <!-- doble enlace interior -->
+  <path d="M78 68 L110 50 M142 68 L142 98" opacity="0.75" />
+  <!-- vértices -->
+  <circle cx="70" cy="60" r="4.5" fill={color} stroke="none" />
+  <circle cx="110" cy="38" r="4.5" fill={color} stroke="none" />
+  <circle cx="150" cy="60" r="4.5" fill={color} stroke="none" />
+  <circle cx="150" cy="104" r="4.5" fill={color} stroke="none" />
+  <circle cx="110" cy="126" r="4.5" fill={color} stroke="none" />
+  <circle cx="70" cy="104" r="4.5" fill={color} stroke="none" />
+  <!-- enlaces salientes punteados -->
+  <path d="M110 38 L110 10 M150 60 L182 44 M150 104 L182 120 M110 126 L110 158 M70 104 L38 120 M70 60 L38 44"
+    stroke-dasharray="3 7" opacity="0.6" />
+  <!-- cadena lateral -->
+  <path d="M110 158 L142 176 L174 158 L206 176" opacity="0.55" />
+</svg>
