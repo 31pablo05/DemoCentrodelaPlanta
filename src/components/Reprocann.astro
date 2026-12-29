@@ -1,5 +1,5 @@
 ---
-import Molecula from './deco/Molecula.astro';
+import IconoWhatsapp from './IconoWhatsapp.astro';
 import { wa } from '../data/sitio.js';
 
 const whatsappHref = wa('reprocann');
@@ -26,84 +26,167 @@ const pasos = [
     texto: 'Controles de evolución, ajuste de indicación y aviso antes del vencimiento para renovar a tiempo.'
   }
 ];
+
+/* Posición de cada paso sobre el arco (viewBox 1072 × 150) */
+const nodos = [
+  { x: 134, y: 88.3 },
+  { x: 402, y: 17.8 },
+  { x: 670, y: 17.8 },
+  { x: 938, y: 88.3 }
+];
+
+/* Fuente: argentina.gob.ar/salud/cannabis-medicinal/frecuentes */
+const datos = [
+  { cifra: '3 años', texto: 'dura la autorización para autocultivo. Al vencer, el trámite se hace de nuevo.' },
+  { cifra: '9 plantas', texto: 'en floración, como máximo, por paciente.' },
+  { cifra: 'Sin costo', texto: 'para inscribirse en el registro oficial. Se valida con tu cuenta de Mi Argentina.' }
+];
 ---
 
-<section id="reprocann" class="seccion relative overflow-hidden bg-verde text-crema">
-  <Molecula
-    class="pointer-events-none absolute -right-24 top-4 w-[42rem] max-w-[85vw]"
-    color="#E4B19A"
-    opacity={0.13}
-  />
-  <Molecula
-    class="pointer-events-none absolute -left-32 bottom-0 hidden w-[30rem] lg:block"
-    color="#A8B88A"
-    opacity={0.08}
-  />
-
-  <div class="contenedor relative z-10">
-    <div class="reveal flex items-center justify-between gap-6">
-      <p class="etiqueta-clara">Ficha 01 · Procedimiento</p>
-      <p class="etiqueta-clara">Cuatro pasos</p>
+<section id="reprocann" class="relative overflow-hidden bg-verde py-20 text-crema md:py-28 lg:py-32">
+  <div class="contenedor">
+    <div class="mx-auto max-w-3xl md:text-center">
+      <h2 class="!text-crema" style="font-size: clamp(2.5rem, 1.5rem + 4vw, 4.6rem);">Tu REPROCANN, en cuatro pasos</h2>
+      <p class="mt-6 text-[1.05rem] leading-relaxed text-crema/80 md:mx-auto md:max-w-[36rem]">
+        Es el registro nacional que habilita el tratamiento y el cultivo con fines medicinales. Lo
+        tramitamos con vos, desde la primera consulta hasta la renovación.
+      </p>
     </div>
-    <hr class="regla-clara mt-5" />
 
-    <h2 class="reveal mt-10 !text-crema">
-      <span class="font-semibold uppercase tracking-[0.01em]">Reprocann</span>
-      <span class="italic font-normal"> paso a paso</span>
-    </h2>
+    <!-- Recorrido: el arco del manual une los cuatro pasos y se dibuja al bajar -->
+    <div class="recorrido relative mt-14 md:mt-16" data-recorrido>
+      <svg viewBox="0 0 1072 150" class="hidden w-full overflow-visible md:block" fill="none" aria-hidden="true">
+        <path d="M0 150 Q536 -132 1072 150" stroke="#F4F2EF" stroke-opacity="0.2" stroke-width="1.6" />
+        <path class="linea" d="M0 150 Q536 -132 1072 150" pathLength="1" stroke="#E4B19A" stroke-width="2.4" />
+        {nodos.map((n, i) => <circle class="nodo" style={`--i:${i}`} cx={n.x} cy={n.y} r="9" />)}
+      </svg>
+      <span class="linea-v md:hidden" aria-hidden="true"></span>
 
-    <p class="reveal mt-6 max-w-lectura text-[1.02rem] leading-relaxed text-crema/80">
-      El REPROCANN es el registro oficial que habilita el acceso legal al tratamiento y al cultivo
-      con fines medicinales. El centro lo tramita junto al paciente, desde la primera consulta
-      hasta la renovación.
-    </p>
-
-    <!-- Ficha: marco único con divisores internos -->
-    <div class="reveal mt-14 overflow-hidden rounded-marca-lg border border-crema/22">
-      <div class="grid grid-cols-1 md:grid-cols-2">
+      <ol class="grid gap-10 md:grid-cols-4 md:gap-0">
         {
           pasos.map((p, i) => (
-            <div
-              class:list={[
-                'flex gap-6 p-7 md:p-9',
-                i % 2 === 1 && 'md:border-l md:border-crema/22',
-                i < 2 && 'border-b border-crema/22',
-                i === 2 && 'border-b border-crema/22 md:border-b-0'
-              ]}
-            >
-              <span class="numeral shrink-0 text-[3rem] text-terracota-claro md:text-[3.6rem]">
-                {p.n}
-              </span>
-              <div class="pt-1">
-                <h3 class="!text-crema">{p.titulo}</h3>
-                <p class="mt-2.5 text-[0.92rem] leading-relaxed text-crema/70">{p.texto}</p>
-              </div>
-            </div>
+            <li class:list={['paso relative pl-11 md:px-4 md:text-center', (i === 1 || i === 2) ? 'md:-mt-[4.2rem]' : 'md:mt-1']} style={`--i:${i}`}>
+              <span class="punto-v md:hidden" aria-hidden="true" />
+              <span class="numeral block text-[2.6rem] text-terracota-claro md:text-[3.2rem]">{i + 1}</span>
+              <h3 class="mt-3 !text-[1.55rem] !text-crema">{p.titulo}</h3>
+              <p class="mt-2.5 text-[0.97rem] leading-relaxed text-crema/80">{p.texto}</p>
+            </li>
           ))
         }
-      </div>
+      </ol>
     </div>
 
-    <!-- Aclaración legal -->
-    <div class="reveal mt-12 grid grid-cols-1 gap-8 border-t border-crema/22 pt-9 md:grid-cols-12 md:gap-10">
-      <div class="md:col-span-8">
-        <p class="etiqueta-clara">Marco normativo</p>
-        <p class="mt-3 text-[0.86rem] leading-relaxed text-crema/72">
-          El uso medicinal del cannabis en Argentina está regulado por la <strong class="font-medium text-crema/90">Ley 27.350</strong>
-          y su reglamentación, que crea el Programa Nacional para el Estudio y la Investigación del
-          Uso Medicinal de la Planta de Cannabis. El REPROCANN es el registro dependiente del
-          Ministerio de Salud de la Nación que habilita el cultivo y la tenencia con fines
-          medicinales, siempre con indicación de un profesional matriculado. Este centro no
-          comercializa productos: evalúa, indica, registra y hace el seguimiento clínico del
-          tratamiento.
-        </p>
-      </div>
+    <dl class="mt-16 grid gap-8 border-t border-crema/22 pt-10 md:mt-20 md:grid-cols-3 md:gap-12">
+      {
+        datos.map((d) => (
+          <div>
+            <dt class="font-display lining-nums text-[2.3rem] font-semibold leading-none text-crema">{d.cifra}</dt>
+            <dd class="mt-3 text-[0.97rem] leading-relaxed text-crema/80">{d.texto}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
-      <div class="flex items-start md:col-span-4 md:justify-end">
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-claro w-full md:w-auto">
-          Consultar por WhatsApp
+    <div class="mt-12 grid gap-8 rounded-marca-lg bg-crema p-7 text-tinta md:grid-cols-12 md:items-center md:p-10">
+      <div class="md:col-span-8">
+        <h3 class="!text-[1.7rem]">¿Sos de Chubut? También hay un registro provincial</h3>
+        <p class="mt-3 text-[1rem] leading-relaxed text-tinta/80">
+          Se llama REUCH y lo administra la provincia. En la consulta te contamos en qué se
+          diferencia del REPROCANN y cuál te conviene.
+        </p>
+        <p class="chip-pendiente mt-4">Provisorio: confirmar con la Dra. Mailen si ya se tramita</p>
+      </div>
+      <div class="md:col-span-4 md:text-right">
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-solido w-full md:w-auto">
+          <IconoWhatsapp />
+          Consultar por mi registro
         </a>
       </div>
     </div>
+
+    <p class="mt-10 max-w-3xl text-[0.9rem] leading-relaxed text-crema/72">
+      El uso medicinal del cannabis está regulado por la Ley 27.350 y siempre requiere indicación de
+      un profesional matriculado. Este centro no comercializa productos: evalúa, indica, registra y
+      acompaña el tratamiento.
+    </p>
   </div>
 </section>
+
+<style>
+  /* --p va de 0 a 1 con el scroll. Sin JavaScript queda completo. */
+  .recorrido { --p: 1; }
+  .linea {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--p));
+  }
+  .nodo {
+    fill: #173c31;
+    stroke: #e4b19a;
+    stroke-width: 2.4;
+    transition: fill 350ms ease;
+  }
+  .paso { transition: opacity 450ms ease; }
+  .recorrido[data-activo] .paso { opacity: 0.55; }
+  .recorrido[data-activo='1'] .paso:nth-child(-n + 1),
+  .recorrido[data-activo='2'] .paso:nth-child(-n + 2),
+  .recorrido[data-activo='3'] .paso:nth-child(-n + 3),
+  .recorrido[data-activo='4'] .paso,
+  .recorrido:not([data-activo]) .paso { opacity: 1; }
+  .recorrido:not([data-activo]) .nodo,
+  .recorrido[data-activo='1'] .nodo:nth-of-type(-n + 1),
+  .recorrido[data-activo='2'] .nodo:nth-of-type(-n + 2),
+  .recorrido[data-activo='3'] .nodo:nth-of-type(-n + 3),
+  .recorrido[data-activo='4'] .nodo { fill: #e4b19a; }
+
+  .linea-v {
+    position: absolute;
+    left: 7px;
+    top: 14px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(#e4b19a, #e4b19a) no-repeat rgba(244, 242, 239, 0.2);
+    background-size: 100% calc(var(--p) * 100%);
+  }
+  .punto-v {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e4b19a;
+    box-shadow: 0 0 0 6px #173c31;
+  }
+</style>
+
+<script>
+  const zona = document.querySelector<HTMLElement>('[data-recorrido]');
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (zona && !quieto) {
+    /* Momento en que la línea pasa por cada paso */
+    const umbrales = {
+      ancho: [0.12, 0.37, 0.62, 0.87],
+      alto: [0.02, 0.27, 0.52, 0.77]
+    };
+    let pedido = false;
+    const actualizar = () => {
+      pedido = false;
+      const r = zona.getBoundingClientRect();
+      const ancho = window.innerWidth >= 768;
+      const inicio = window.innerHeight * 0.85;
+      const recorrido = ancho ? window.innerHeight * 0.5 : r.height;
+      const p = Math.min(1, Math.max(0, (inicio - r.top - (ancho ? 0 : 120)) / recorrido));
+      zona.style.setProperty('--p', p.toFixed(3));
+      zona.dataset.activo = String((ancho ? umbrales.ancho : umbrales.alto).filter((u) => p >= u).length);
+    };
+    const pedir = () => {
+      if (pedido) return;
+      pedido = true;
+      requestAnimationFrame(actualizar);
+    };
+    actualizar();
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir, { passive: true });
+  }
+</script>

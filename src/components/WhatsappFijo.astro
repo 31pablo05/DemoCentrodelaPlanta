@@ -1,0 +1,43 @@
+---
+import IconoWhatsapp from './IconoWhatsapp.astro';
+import { wa } from '../data/sitio.js';
+---
+
+<!-- Solo celular: aparece al pasar el hero y se retira al llegar a Contacto -->
+<a
+  id="wa-fijo"
+  href={wa('turno')}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribinos por WhatsApp"
+  class="wa-fijo fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full border border-crema/30 bg-terracota text-blanco md:hidden"
+>
+  <IconoWhatsapp class="h-6 w-6" />
+</a>
+
+<style>
+  .wa-fijo {
+    visibility: hidden;
+    transform: translateY(90px);
+    transition: transform 300ms ease, visibility 300ms;
+    box-shadow: 0 6px 18px rgba(23, 60, 49, 0.35);
+  }
+  .wa-fijo.visible {
+    visibility: visible;
+    transform: none;
+  }
+</style>
+
+<script>
+  const boton = document.getElementById('wa-fijo');
+  const fuera = new Set<Element>();
+  const zonas = ['top', 'contacto'].map((id) => document.getElementById(id)).filter((z) => z !== null);
+  const pie = document.querySelector('footer');
+  if (pie) zonas.push(pie);
+
+  const vigia = new IntersectionObserver((entradas) => {
+    for (const e of entradas) e.isIntersecting ? fuera.add(e.target) : fuera.delete(e.target);
+    boton?.classList.toggle('visible', fuera.size === 0);
+  });
+  zonas.forEach((z) => vigia.observe(z));
+</script>

@@ -48,6 +48,9 @@ export default {
         marca: '14px',
         'marca-lg': '20px'
       },
+      // Pasos de opacidad que Tailwind 3 no trae: sin esto, clases como
+      // border-crema/22 no se generan y el borde sale casi blanco.
+      opacity: { 12: '0.12', 18: '0.18', 22: '0.22', 28: '0.28', 72: '0.72' },
       maxWidth: {
         lectura: '62ch'
       }

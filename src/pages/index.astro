@@ -3,31 +3,31 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Confianza from '../components/Confianza.astro';
-import ElCentro from '../components/ElCentro.astro';
-import Esencia from '../components/Esencia.astro';
 import Tratamientos from '../components/Tratamientos.astro';
 import Reprocann from '../components/Reprocann.astro';
 import Profesionales from '../components/Profesionales.astro';
-import Faq from '../components/Faq.jsx';
+import ElCentro from '../components/ElCentro.astro';
+import Faq from '../components/Faq.astro';
 import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
+import WhatsappFijo from '../components/WhatsappFijo.astro';
 ---
 
 <Layout
   title="Cannabis medicinal y REPROCANN en Trelew, Chubut | Centro Médico De La Planta"
-  description="Centro Médico De La Planta: evaluación clínica, indicación profesional en cannabis medicinal y gestión completa del REPROCANN. Atención virtual y presencial en Trelew, Chubut."
+  description="Centro Médico De La Planta: evaluación clínica, indicación profesional en cannabis medicinal y gestión del REPROCANN. Desde Trelew, Chubut, con atención virtual en todo el país."
 >
   <Nav />
   <main id="contenido">
     <Hero />
     <Confianza />
-    <ElCentro />
-    <Esencia />
     <Tratamientos />
     <Reprocann />
     <Profesionales />
-    <Faq client:visible />
+    <ElCentro />
+    <Faq />
     <Contacto />
   </main>
   <Footer />
+  <WhatsappFijo />
 </Layout>

@@ -1,60 +1,53 @@
 ---
-import { equipo } from '../data/sitio.js';
-
-const destacado = equipo.find((p) => p.destacado) ?? equipo[0];
-const resto = equipo.filter((p) => p !== destacado);
+import Anillo from './deco/Anillo.astro';
+import Molecula from './deco/Molecula.astro';
+import { directora, equipo } from '../data/sitio.js';
 ---
 
-<section id="profesionales" class="seccion bg-crema">
-  <div class="contenedor">
-    <div class="reveal max-w-2xl">
-      <p class="etiqueta">Equipo</p>
-      <h2 class="mt-4">Quién te va a atender</h2>
-      <span class="trazo mt-7"></span>
-      <p class="mt-6 text-[0.97rem] leading-relaxed text-tinta/70">
-        Profesionales matriculados, con formación específica en cannabis medicinal. La matrícula de
-        cada uno está publicada para que puedas verificarla.
-      </p>
-    </div>
-
-    <div class="reveal mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <!-- Dirección médica -->
-      <article class="tarjeta tarjeta-hover flex flex-col lg:col-span-5 lg:-mt-10">
-        <div class="marco-foto aspect-[4/5] w-full">
-          <span>Retrato · Blanco y negro</span>
-        </div>
-        <p class="etiqueta-acento mt-6">{destacado.rol}</p>
-        <p class="mt-2.5 font-display text-[1.75rem] font-semibold leading-tight">
-          <span class="pendiente-titulo">{destacado.nombre}</span>
-        </p>
-        <p class="chip-pendiente mt-3 self-start">Dato a confirmar</p>
-        <p class="mt-2.5 text-[0.97rem] text-tinta/75">{destacado.especialidad}</p>
-        <hr class="regla mt-5" />
-        <p class="mt-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-tinta/55">
-          {destacado.matricula}
-        </p>
-      </article>
-
-      <!-- Resto del equipo -->
-      <div class="grid grid-cols-1 content-start gap-6 sm:grid-cols-2 lg:col-span-7">
+<section id="profesionales" class="seccion overflow-hidden bg-crema">
+  <div class="contenedor grid items-center gap-12 md:grid-cols-12 md:gap-10 lg:gap-16">
+    <!-- Retrato: mismo anillo del hero. Sin foto, muestra la molécula de la marca -->
+    <div class="relative mx-auto aspect-square w-full max-w-[21rem] md:col-span-5 md:max-w-none">
+      <Anillo class="absolute inset-0 h-full w-full" />
+      <div class="absolute inset-[5.5%] flex items-center justify-center overflow-hidden rounded-full bg-verde">
         {
-          resto.map((p) => (
-            <article class="tarjeta tarjeta-hover flex h-fit flex-col !p-6">
-              <div class="marco-foto aspect-[4/5] w-full">
-                <span>Retrato · Blanco y negro</span>
-              </div>
-              <p class="mt-5 font-display text-[1.25rem] font-semibold leading-tight">
-                <span class="pendiente-titulo">{p.nombre}</span>
-              </p>
-              <p class="mt-2 text-[0.9rem] text-tinta/75">{p.especialidad}</p>
-              <hr class="regla mt-4" />
-              <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-tinta/55">
-                {p.matricula}
-              </p>
-            </article>
-          ))
+          directora.foto ? (
+            <img src={directora.foto} alt={`Retrato de la ${directora.nombre}`} loading="lazy" class="h-full w-full object-cover" />
+          ) : (
+            <>
+              <Molecula class="absolute w-[92%] translate-x-[4%]" color="#E4B19A" opacity={0.35} />
+              <p class="relative rounded-full bg-verde px-4 py-2 text-[0.9rem] text-crema">Acá va el retrato de la Dra. Mailen</p>
+            </>
+          )
         }
       </div>
+    </div>
+
+    <div class="md:col-span-7">
+      <p class="text-[1.02rem] text-oliva-texto">{directora.rol}</p>
+      <h2 class="mt-3" style="font-size: clamp(2.9rem, 1.6rem + 4.6vw, 5rem);">
+        {directora.nombre} {directora.apellido}
+      </h2>
+      <p class="mt-6 max-w-[34rem] text-[1.08rem] leading-relaxed text-tinta/80">
+        Dedicada al cannabis medicinal. Escucha tu historia, revisa tus estudios y te dice con
+        claridad si este tratamiento es para vos. Si lo es, te acompaña en cada control.
+      </p>
+      <p class="mt-6 text-[0.98rem] text-tinta/80">
+        {directora.matricula ?? <span class="chip-pendiente">Apellido y matrícula: a confirmar</span>}
+      </p>
+
+      {
+        equipo.length > 0 && (
+          <ul class="mt-10 max-w-[34rem] border-t border-verde/20 pt-6">
+            {equipo.map((p) => (
+              <li class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <span class="font-display text-[1.6rem] font-semibold text-verde">{p.nombre} {p.apellido}</span>
+                {p.rol ?? <span class="chip-pendiente">Rol en el centro: a confirmar</span>}
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </div>
 </section>
