@@ -49,44 +49,26 @@ export function wa(tipo = 'turno') {
 }
 
 export const navegacion = [
-  { href: '#el-centro', label: 'El Centro' },
-  { href: '#esencia', label: 'Esencia' },
   { href: '#tratamientos', label: 'Tratamientos' },
   { href: '#reprocann', label: 'REPROCANN' },
   { href: '#profesionales', label: 'Equipo' },
+  { href: '#el-centro', label: 'El Centro' },
+  { href: '#preguntas', label: 'Preguntas' },
   { href: '#contacto', label: 'Contacto' }
 ];
 
 /* ── Equipo ──────────────────────────────────────────────────
- * Completar nombre, especialidad y matrícula reales.
- * El manual nombra a Mailen y Seba como impulsores del proyecto.
+ * null = dato pendiente: la web muestra "a confirmar" en su lugar.
  */
-export const equipo = [
-  {
-    nombre: '[Dra. Mailen · apellido a confirmar]',
-    rol: 'Dirección médica',
-    especialidad: 'Médica especializada en cannabis medicinal',
-    matricula: '[M.P. 0000 · Chubut]',
-    destacado: true,
-    foto: null
-  },
-  {
-    nombre: '[Seba · apellido a confirmar]',
-    rol: null,
-    especialidad: '[Rol dentro del centro a confirmar]',
-    matricula: '[M.P. 0000 · Chubut]',
-    destacado: false,
-    foto: null
-  },
-  {
-    nombre: '[Profesional a confirmar]',
-    rol: null,
-    especialidad: '[Especialidad a confirmar]',
-    matricula: '[M.P. 0000 · Chubut]',
-    destacado: false,
-    foto: null
-  }
-];
+export const directora = {
+  nombre: 'Dra. Mailen',
+  apellido: null,
+  rol: 'Dirección médica',
+  matricula: null, // 'M.P. 0000 · Chubut'
+  foto: null // '/imagenes/equipo/mailen.jpg'
+};
+
+export const equipo = [{ nombre: 'Seba', apellido: null, rol: null }];
 
 /* ── Valores de marca (textual del manual) ───────────────── */
 export const valores = [
@@ -98,7 +80,4 @@ export const valores = [
 ];
 
 export const mision =
-  'Ofrecer atención médica profesional y personalizada, integrando la evaluación clínica y el conocimiento científico en cannabis medicinal y otros abordajes pertinentes.';
-
-export const vision =
-  'Consolidarse como un centro médico de referencia en Trelew y la región, reconocido por la cercanía con sus pacientes, el rigor profesional y una mirada integradora.';
+  'Ofrecemos atención médica profesional y personalizada, integrando la evaluación clínica y el conocimiento científico en cannabis medicinal.';

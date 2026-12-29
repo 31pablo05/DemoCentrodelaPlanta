@@ -1,0 +1,52 @@
+---
+const faqs = [
+  {
+    q: '¿La consulta es presencial o virtual?',
+    a: 'Hoy la atención es virtual, para pacientes de todo el país. El consultorio en Trelew está en preparación.'
+  },
+  {
+    q: '¿Es legal el tratamiento con cannabis medicinal?',
+    a: 'Sí. Está regulado por la Ley 27.350 y su reglamentación. Con la indicación de un profesional matriculado y el REPROCANN aprobado, el acceso al tratamiento y al cultivo con fines medicinales es legal en todo el país.'
+  },
+  {
+    q: '¿Necesito derivación de otro médico?',
+    a: 'No hace falta derivación. Se puede coordinar la primera consulta directamente por WhatsApp. Si ya tenés estudios o indicaciones previas, conviene tenerlos a mano.'
+  },
+  {
+    q: '¿Qué documentación necesito?',
+    a: 'DNI, estudios o informes médicos relacionados con el motivo de consulta y, si los hay, el resumen de tratamientos previos. Para el REPROCANN también necesitás una cuenta en Mi Argentina.'
+  },
+  {
+    q: '¿Cuánto tarda la aprobación del REPROCANN?',
+    a: 'Los plazos los define el organismo oficial y pueden variar. Desde el centro se hace el seguimiento del trámite y se avisa cuando queda aprobado.'
+  },
+  {
+    q: '¿Puedo cultivar para mi propio tratamiento?',
+    a: 'Sí, con el registro aprobado: hasta nueve plantas en floración por paciente. En la consulta te explicamos las condiciones y obligaciones.'
+  },
+  {
+    q: '¿Cuánto dura la autorización y qué pasa cuando vence?',
+    a: 'Dura tres años para autocultivo. No se renueva sola: al vencer hay que volver a hacer el trámite. Te avisamos antes para que llegues a tiempo.'
+  }
+];
+---
+
+<section id="preguntas" class="seccion bg-crema">
+  <div class="contenedor grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <h2 class="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">Lo que casi todos preguntan</h2>
+
+    <div class="border-t border-verde/20 lg:col-span-8">
+      {
+        faqs.map((faq, i) => (
+          <details class="plegable border-b border-verde/20" open={i === 0}>
+            <summary class="flex items-center justify-between gap-6 py-5">
+              <h3 class="!text-[1.4rem] md:!text-[1.55rem]">{faq.q}</h3>
+              <span class="mas" aria-hidden="true" />
+            </summary>
+            <p class="max-w-lectura pb-7 pr-8 text-base leading-relaxed text-tinta/75">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
